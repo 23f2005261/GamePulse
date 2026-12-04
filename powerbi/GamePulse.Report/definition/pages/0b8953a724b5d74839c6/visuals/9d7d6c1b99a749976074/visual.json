@@ -1,0 +1,295 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9d7d6c1b99a749976074",
+  "position": {
+    "x": 492,
+    "y": 88,
+    "width": 1118,
+    "height": 510,
+    "z": 18000,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Game"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "Dim_Game.Name",
+              "nativeQueryRef": "Name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Platform"
+                    }
+                  },
+                  "Property": "Platform"
+                }
+              },
+              "queryRef": "Dim_Platform.Platform",
+              "nativeQueryRef": "Platform",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Year"
+                    }
+                  },
+                  "Property": "Release_Year"
+                }
+              },
+              "queryRef": "Dim_Year.Release_Year",
+              "nativeQueryRef": "Release_Year",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Publisher"
+                    }
+                  },
+                  "Property": "Publisher"
+                }
+              },
+              "queryRef": "Dim_Publisher.Publisher",
+              "nativeQueryRef": "Publisher",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Developer"
+                    }
+                  },
+                  "Property": "Developer"
+                }
+              },
+              "queryRef": "Dim_Developer.Developer",
+              "nativeQueryRef": "Developer",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Genre"
+                    }
+                  },
+                  "Property": "Genre"
+                }
+              },
+              "queryRef": "Dim_Genre.Genre",
+              "nativeQueryRef": "Genre",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Game_Sales"
+                    }
+                  },
+                  "Property": "Global Sales"
+                }
+              },
+              "queryRef": "Fact_Game_Sales.Global Sales",
+              "nativeQueryRef": "Global Sales",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Game_Sales"
+                    }
+                  },
+                  "Property": "Game Rank"
+                }
+              },
+              "queryRef": "Fact_Game_Sales.Game Rank",
+              "nativeQueryRef": "Game Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Game_Sales"
+                    }
+                  },
+                  "Property": "Genre Rank"
+                }
+              },
+              "queryRef": "Fact_Game_Sales.Genre Rank",
+              "nativeQueryRef": "Genre Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Game_Sales"
+                    }
+                  },
+                  "Property": "Platform Rank"
+                }
+              },
+              "queryRef": "Fact_Game_Sales.Platform Rank",
+              "nativeQueryRef": "Platform Rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Game_Sales"
+                    }
+                  },
+                  "Property": "Critic Average"
+                }
+              },
+              "queryRef": "Fact_Game_Sales.Critic Average",
+              "nativeQueryRef": "Critic Average",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Game_Sales"
+                    }
+                  },
+                  "Property": "User Average"
+                }
+              },
+              "queryRef": "Fact_Game_Sales.User Average",
+              "nativeQueryRef": "User Average",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_Game_Sales"
+                  }
+                },
+                "Property": "Global Sales"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Game-platform comparison'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

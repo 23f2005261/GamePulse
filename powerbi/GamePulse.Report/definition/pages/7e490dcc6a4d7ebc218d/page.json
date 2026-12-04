@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "7e490dcc6a4d7ebc218d",
+  "displayName": "Launch Strategy Simulator",
+  "width": 1630,
+  "height": 968,
+  "displayOption": "FitToPage"
+}

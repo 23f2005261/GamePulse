@@ -1,0 +1,263 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e7ee32ee0c758ec2fd15",
+  "position": {
+    "x": 210,
+    "y": 88,
+    "width": 1400,
+    "height": 220,
+    "z": 19000,
+    "tabOrder": 19000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Task"
+                }
+              },
+              "queryRef": "Model_Evaluation.Task",
+              "nativeQueryRef": "Task",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "Model_Evaluation.Model",
+              "nativeQueryRef": "Model",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Selected"
+                }
+              },
+              "queryRef": "Model_Evaluation.Selected",
+              "nativeQueryRef": "Selected",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Test_Releases"
+                }
+              },
+              "queryRef": "Model_Evaluation.Test_Releases",
+              "nativeQueryRef": "Test_Releases",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "MAE"
+                }
+              },
+              "queryRef": "Model_Evaluation.MAE",
+              "nativeQueryRef": "MAE",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "RMSE"
+                }
+              },
+              "queryRef": "Model_Evaluation.RMSE",
+              "nativeQueryRef": "RMSE",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "R2"
+                }
+              },
+              "queryRef": "Model_Evaluation.R2",
+              "nativeQueryRef": "R2",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Accuracy"
+                }
+              },
+              "queryRef": "Model_Evaluation.Accuracy",
+              "nativeQueryRef": "Accuracy",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Precision"
+                }
+              },
+              "queryRef": "Model_Evaluation.Precision",
+              "nativeQueryRef": "Precision",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "Recall"
+                }
+              },
+              "queryRef": "Model_Evaluation.Recall",
+              "nativeQueryRef": "Recall",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Model_Evaluation"
+                    }
+                  },
+                  "Property": "F1"
+                }
+              },
+              "queryRef": "Model_Evaluation.F1",
+              "nativeQueryRef": "F1",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Held-out model performance, 2014–2016'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

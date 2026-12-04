@@ -1,0 +1,9 @@
+{
+  "training_rows": 12272,
+  "validation_rows": 2231,
+  "test_rows": 1689,
+  "backtest_mae_m": {
+    "Naive": 63.116249999999994,
+    "Rolling_Trend": 76.08737499999972
+  }
+}

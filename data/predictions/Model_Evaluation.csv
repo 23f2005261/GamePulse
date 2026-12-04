@@ -1,0 +1,7 @@
+Task,Model,Selection_Loss,Test_Releases,MAE,RMSE,R2,Accuracy,Precision,Recall,F1,Selected
+Regression,LinearRegression,0.44546108,1689,0.52990216,0.99376537,0.11360971,,,,,Yes
+Regression,RandomForestRegressor,0.44747939,1689,0.45449173,0.99392165,0.11333091,,,,,No
+Regression,GradientBoostingRegressor,0.48234947,1689,0.51542922,0.96712684,0.16049335,,,,,No
+Classification,LogisticRegression,-0.44682912,1689,,,,0.58969805,0.58930770,0.47494249,0.47217156,No
+Classification,RandomForestClassifier,-0.38911424,1689,,,,0.51213736,0.61528467,0.41531010,0.38247341,No
+Classification,GradientBoostingClassifier,-0.45393350,1689,,,,0.49970397,0.48042487,0.44450641,0.42343584,Yes

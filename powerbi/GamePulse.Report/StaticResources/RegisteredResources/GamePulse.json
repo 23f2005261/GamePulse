@@ -1,0 +1,57 @@
+{
+  "name": "GamePulse.json",
+  "dataColors": [
+    "#8B5CF6",
+    "#22D3EE",
+    "#22C55E",
+    "#F59E0B",
+    "#EC4899",
+    "#3B82F6"
+  ],
+  "background": "#151B2B",
+  "foreground": "#F8FAFC",
+  "tableAccent": "#8B5CF6",
+  "good": "#22C55E",
+  "bad": "#EF4444",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#94A3B8"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F8FAFC"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B0F19"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#151B2B"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "dd7e83dad1a6e33f3564",
+  "position": {
+    "x": 452,
+    "y": 522,
+    "width": 1158,
+    "height": 426,
+    "z": 20000,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Console_Snapshots"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "Console_Snapshots.Name",
+              "nativeQueryRef": "Name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Console_Snapshots"
+                    }
+                  },
+                  "Property": "Platform"
+                }
+              },
+              "queryRef": "Console_Snapshots.Platform",
+              "nativeQueryRef": "Platform",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Console_Snapshots"
+                    }
+                  },
+                  "Property": "Release_Year"
+                }
+              },
+              "queryRef": "Console_Snapshots.Release_Year",
+              "nativeQueryRef": "Release_Year",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Console_Snapshots"
+                    }
+                  },
+                  "Property": "Snapshot_Status"
+                }
+              },
+              "queryRef": "Console_Snapshots.Snapshot_Status",
+              "nativeQueryRef": "Snapshot_Status",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Console_Snapshots"
+                    }
+                  },
+                  "Property": "Global_Sales"
+                }
+              },
+              "queryRef": "Console_Snapshots.Global_Sales",
+              "nativeQueryRef": "Global_Sales",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Console_Snapshots"
+                    }
+                  },
+                  "Property": "Global_Sales_2016"
+                }
+              },
+              "queryRef": "Console_Snapshots.Global_Sales_2016",
+              "nativeQueryRef": "Global_Sales_2016",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Console records and exact title-platform-year matches'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

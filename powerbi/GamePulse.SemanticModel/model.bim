@@ -1,0 +1,1625 @@
+{
+  "name": "GamePulse",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "Cohort_Backtest",
+        "columns": [
+          {
+            "name": "Year",
+            "sourceColumn": "Year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Actual",
+            "sourceColumn": "Actual",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Naive",
+            "sourceColumn": "Naive",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Rolling_Trend",
+            "sourceColumn": "Rolling_Trend",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohort_Backtest",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Cohort_Backtest.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Year\", \"Actual\", \"Naive\", \"Rolling_Trend\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Year\", Int64.Type}, {\"Actual\", type number}, {\"Naive\", type number}, {\"Rolling_Trend\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cohort_Forecast",
+        "columns": [
+          {
+            "name": "Year",
+            "sourceColumn": "Year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Method",
+            "sourceColumn": "Method",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Estimated_Cohort_Sales",
+            "sourceColumn": "Estimated_Cohort_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohort_Forecast",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Cohort_Forecast.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Year\", \"Estimated_Cohort_Sales\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Year\", Int64.Type}, {\"Method\", type text}, {\"Estimated_Cohort_Sales\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Confusion_Matrix",
+        "columns": [
+          {
+            "name": "Model",
+            "sourceColumn": "Model",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Actual",
+            "sourceColumn": "Actual",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Predicted",
+            "sourceColumn": "Predicted",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Releases",
+            "sourceColumn": "Releases",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Confusion_Matrix",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Confusion_Matrix.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Releases\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Model\", type text}, {\"Actual\", type text}, {\"Predicted\", type text}, {\"Releases\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Feature_Importance",
+        "columns": [
+          {
+            "name": "Model",
+            "sourceColumn": "Model",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Feature",
+            "sourceColumn": "Feature",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Importance",
+            "sourceColumn": "Importance",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Feature_Importance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Feature_Importance.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Importance\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Model\", type text}, {\"Feature\", type text}, {\"Importance\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Model_Evaluation",
+        "columns": [
+          {
+            "name": "Task",
+            "sourceColumn": "Task",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Model",
+            "sourceColumn": "Model",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Selection_Loss",
+            "sourceColumn": "Selection_Loss",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Test_Releases",
+            "sourceColumn": "Test_Releases",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MAE",
+            "sourceColumn": "MAE",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RMSE",
+            "sourceColumn": "RMSE",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "R2",
+            "sourceColumn": "R2",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Accuracy",
+            "sourceColumn": "Accuracy",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Precision",
+            "sourceColumn": "Precision",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recall",
+            "sourceColumn": "Recall",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "F1",
+            "sourceColumn": "F1",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Selected",
+            "sourceColumn": "Selected",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Model_Evaluation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Model_Evaluation.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Selection_Loss\", \"Test_Releases\", \"MAE\", \"RMSE\", \"R2\", \"Accuracy\", \"Precision\", \"Recall\", \"F1\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Task\", type text}, {\"Model\", type text}, {\"Selection_Loss\", type number}, {\"Test_Releases\", Int64.Type}, {\"MAE\", type number}, {\"RMSE\", type number}, {\"R2\", type number}, {\"Accuracy\", type number}, {\"Precision\", type number}, {\"Recall\", type number}, {\"F1\", type number}, {\"Selected\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Predictions",
+        "columns": [
+          {
+            "name": "Sales_ID",
+            "sourceColumn": "Sales_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Name",
+            "sourceColumn": "Name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Release_Year",
+            "sourceColumn": "Release_Year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Global_Sales",
+            "sourceColumn": "Global_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sales_Tier",
+            "sourceColumn": "Sales_Tier",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LinearRegression",
+            "sourceColumn": "LinearRegression",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RandomForestRegressor",
+            "sourceColumn": "RandomForestRegressor",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GradientBoostingRegressor",
+            "sourceColumn": "GradientBoostingRegressor",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LogisticRegression",
+            "sourceColumn": "LogisticRegression",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RandomForestClassifier",
+            "sourceColumn": "RandomForestClassifier",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GradientBoostingClassifier",
+            "sourceColumn": "GradientBoostingClassifier",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Predicted_Global_Sales",
+            "sourceColumn": "Predicted_Global_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Predicted_Sales_Tier",
+            "sourceColumn": "Predicted_Sales_Tier",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Predictions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Predictions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Sales_ID\", \"Release_Year\", \"Global_Sales\", \"LinearRegression\", \"RandomForestRegressor\", \"GradientBoostingRegressor\", \"Predicted_Global_Sales\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Sales_ID\", Int64.Type}, {\"Name\", type text}, {\"Release_Year\", Int64.Type}, {\"Global_Sales\", type number}, {\"Sales_Tier\", type text}, {\"LinearRegression\", type number}, {\"RandomForestRegressor\", type number}, {\"GradientBoostingRegressor\", type number}, {\"LogisticRegression\", type text}, {\"RandomForestClassifier\", type text}, {\"GradientBoostingClassifier\", type text}, {\"Predicted_Global_Sales\", type number}, {\"Predicted_Sales_Tier\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Segments",
+        "columns": [
+          {
+            "name": "Segment",
+            "sourceColumn": "Segment",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Releases",
+            "sourceColumn": "Releases",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Average_Global_Sales",
+            "sourceColumn": "Average_Global_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NA_Sales",
+            "sourceColumn": "NA_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EU_Sales",
+            "sourceColumn": "EU_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "JP_Sales",
+            "sourceColumn": "JP_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Other_Sales",
+            "sourceColumn": "Other_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Segments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/predictions/Segments.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Releases\", \"Average_Global_Sales\", \"NA_Sales\", \"EU_Sales\", \"JP_Sales\", \"Other_Sales\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Segment\", type text}, {\"Releases\", Int64.Type}, {\"Average_Global_Sales\", type number}, {\"NA_Sales\", type number}, {\"EU_Sales\", type number}, {\"JP_Sales\", type number}, {\"Other_Sales\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Console_Snapshots",
+        "columns": [
+          {
+            "name": "Name",
+            "sourceColumn": "Name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Release_Year",
+            "sourceColumn": "Release_Year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Genre",
+            "sourceColumn": "Genre",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Publisher",
+            "sourceColumn": "Publisher",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NA_Sales",
+            "sourceColumn": "NA_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EU_Sales",
+            "sourceColumn": "EU_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "JP_Sales",
+            "sourceColumn": "JP_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Other_Sales",
+            "sourceColumn": "Other_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Global_Sales",
+            "sourceColumn": "Global_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Platform",
+            "sourceColumn": "Platform",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Global_Sales_2016",
+            "sourceColumn": "Global_Sales_2016",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Snapshot_Status",
+            "sourceColumn": "Snapshot_Status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Console_Snapshots",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Console_Snapshots.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Release_Year\", \"NA_Sales\", \"EU_Sales\", \"JP_Sales\", \"Other_Sales\", \"Global_Sales\", \"Global_Sales_2016\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Name\", type text}, {\"Release_Year\", Int64.Type}, {\"Genre\", type text}, {\"Publisher\", type text}, {\"NA_Sales\", type number}, {\"EU_Sales\", type number}, {\"JP_Sales\", type number}, {\"Other_Sales\", type number}, {\"Global_Sales\", type number}, {\"Platform\", type text}, {\"Global_Sales_2016\", type number}, {\"Snapshot_Status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Developer",
+        "columns": [
+          {
+            "name": "Developer_ID",
+            "sourceColumn": "Developer_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Developer",
+            "sourceColumn": "Developer",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Developer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Developer.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Developer_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Developer_ID\", Int64.Type}, {\"Developer\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Game",
+        "columns": [
+          {
+            "name": "Game_ID",
+            "sourceColumn": "Game_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Name",
+            "sourceColumn": "Name",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Game",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Game.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Game_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Game_ID\", Int64.Type}, {\"Name\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Genre",
+        "columns": [
+          {
+            "name": "Genre_ID",
+            "sourceColumn": "Genre_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Genre",
+            "sourceColumn": "Genre",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Genre",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Genre.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Genre_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Genre_ID\", Int64.Type}, {\"Genre\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Platform",
+        "columns": [
+          {
+            "name": "Platform_ID",
+            "sourceColumn": "Platform_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Platform",
+            "sourceColumn": "Platform",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Platform",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Platform.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Platform_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Platform_ID\", Int64.Type}, {\"Platform\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Publisher",
+        "columns": [
+          {
+            "name": "Publisher_ID",
+            "sourceColumn": "Publisher_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Publisher",
+            "sourceColumn": "Publisher",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Publisher",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Publisher.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Publisher_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Publisher_ID\", Int64.Type}, {\"Publisher\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Rating",
+        "columns": [
+          {
+            "name": "Rating_ID",
+            "sourceColumn": "Rating_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Rating",
+            "sourceColumn": "Rating",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Rating",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Rating.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Rating_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Rating_ID\", Int64.Type}, {\"Rating\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim_Year",
+        "columns": [
+          {
+            "name": "Year_ID",
+            "sourceColumn": "Year_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Release_Year",
+            "sourceColumn": "Release_Year",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Year",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Dim_Year.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Year_ID\", \"Release_Year\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Year_ID\", Int64.Type}, {\"Release_Year\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Game_Sales",
+        "columns": [
+          {
+            "name": "Sales_ID",
+            "sourceColumn": "Sales_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "NA_Sales",
+            "sourceColumn": "NA_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "EU_Sales",
+            "sourceColumn": "EU_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "JP_Sales",
+            "sourceColumn": "JP_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Other_Sales",
+            "sourceColumn": "Other_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Global_Sales",
+            "sourceColumn": "Global_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Critic_Score",
+            "sourceColumn": "Critic_Score",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "User_Score",
+            "sourceColumn": "User_Score",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Critic_Count",
+            "sourceColumn": "Critic_Count",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "User_Count",
+            "sourceColumn": "User_Count",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Regional_Difference",
+            "sourceColumn": "Regional_Difference",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Game_ID",
+            "sourceColumn": "Game_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Platform_ID",
+            "sourceColumn": "Platform_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Publisher_ID",
+            "sourceColumn": "Publisher_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Genre_ID",
+            "sourceColumn": "Genre_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Year_ID",
+            "sourceColumn": "Year_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Developer_ID",
+            "sourceColumn": "Developer_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Rating_ID",
+            "sourceColumn": "Rating_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Game_Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(ProjectRoot & \"/data/processed/Fact_Game_Sales.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"Sales_ID\", \"NA_Sales\", \"EU_Sales\", \"JP_Sales\", \"Other_Sales\", \"Global_Sales\", \"Critic_Score\", \"User_Score\", \"Critic_Count\", \"User_Count\", \"Regional_Difference\", \"Game_ID\", \"Platform_ID\", \"Publisher_ID\", \"Genre_ID\", \"Year_ID\", \"Developer_ID\", \"Rating_ID\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"Sales_ID\", Int64.Type}, {\"NA_Sales\", type number}, {\"EU_Sales\", type number}, {\"JP_Sales\", type number}, {\"Other_Sales\", type number}, {\"Global_Sales\", type number}, {\"Critic_Score\", type number}, {\"User_Score\", type number}, {\"Critic_Count\", Int64.Type}, {\"User_Count\", Int64.Type}, {\"Regional_Difference\", type number}, {\"Game_ID\", Int64.Type}, {\"Platform_ID\", Int64.Type}, {\"Publisher_ID\", Int64.Type}, {\"Genre_ID\", Int64.Type}, {\"Year_ID\", Int64.Type}, {\"Developer_ID\", Int64.Type}, {\"Rating_ID\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Global Sales",
+            "expression": "SUM(Fact_Game_Sales[Global_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Cohort Sales",
+            "expression": "CALCULATE([Global Sales], KEEPFILTERS(Dim_Year[Release_Year] > 0 && Dim_Year[Release_Year] <= 2016))",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Regional Sales",
+            "expression": "SUM(Fact_Region_Sales[Regional_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Regional Cohort Sales",
+            "expression": "CALCULATE([Regional Sales], KEEPFILTERS(Dim_Year[Release_Year] > 0 && Dim_Year[Release_Year] <= 2016))",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Unique Games",
+            "expression": "DISTINCTCOUNT(Fact_Game_Sales[Game_ID])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Releases",
+            "expression": "COUNTROWS(Fact_Game_Sales)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Publishers",
+            "expression": "CALCULATE(DISTINCTCOUNT(Fact_Game_Sales[Publisher_ID]), KEEPFILTERS(Dim_Publisher[Publisher] <> \"Unknown\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Platforms",
+            "expression": "DISTINCTCOUNT(Fact_Game_Sales[Platform_ID])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average Sales",
+            "expression": "DIVIDE([Global Sales], [Releases])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Median Sales",
+            "expression": "MEDIAN(Fact_Game_Sales[Global_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Critic Average",
+            "expression": "AVERAGE(Fact_Game_Sales[Critic_Score])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "User Average",
+            "expression": "AVERAGE(Fact_Game_Sales[User_Score])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Review Coverage",
+            "expression": "DIVIDE(COUNT(Fact_Game_Sales[Critic_Score]), [Releases])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Score Gap",
+            "expression": "AVERAGEX(FILTER(Fact_Game_Sales, NOT ISBLANK(Fact_Game_Sales[Critic_Score]) && NOT ISBLANK(Fact_Game_Sales[User_Score])), Fact_Game_Sales[Critic_Score] - 10 * Fact_Game_Sales[User_Score])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Bestseller Share",
+            "expression": "DIVIDE(CALCULATE([Releases], KEEPFILTERS(Fact_Game_Sales[Global_Sales] >= 1)), [Releases])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Previous Year Sales",
+            "expression": "VAR Y = SELECTEDVALUE(Dim_Year[Release_Year]) RETURN IF(Y > 1980 && Y <= 2016, CALCULATE([Global Sales], REMOVEFILTERS(Dim_Year), Dim_Year[Release_Year] = Y - 1))",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Cohort YoY",
+            "expression": "VAR Prev = [Previous Year Sales] RETURN DIVIDE([Cohort Sales] - Prev, Prev)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Cumulative Sales",
+            "expression": "VAR Y = MAX(Dim_Year[Release_Year]) RETURN IF(Y > 0 && Y <= 2016, CALCULATE([Global Sales], FILTER(ALLSELECTED(Dim_Year[Release_Year]), Dim_Year[Release_Year] > 0 && Dim_Year[Release_Year] <= Y)))",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Regional Share",
+            "expression": "DIVIDE([Regional Sales], CALCULATE([Regional Sales], ALLSELECTED(Dim_Region[Region])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Publisher Concentration",
+            "expression": "VAR P = ADDCOLUMNS(ALLSELECTED(Dim_Publisher[Publisher]), \"@Share\", DIVIDE([Global Sales], CALCULATE([Global Sales], ALLSELECTED(Dim_Publisher[Publisher])))) RETURN SUMX(P, POWER([@Share], 2))",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Publisher Pareto",
+            "expression": "VAR S = [Global Sales] VAR P = FILTER(ADDCOLUMNS(ALLSELECTED(Dim_Publisher[Publisher]), \"@Sales\", [Global Sales]), [@Sales] >= S) RETURN IF(ISINSCOPE(Dim_Publisher[Publisher]), DIVIDE(SUMX(P, [@Sales]), CALCULATE([Global Sales], ALLSELECTED(Dim_Publisher[Publisher]))))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Top 10 Game Sales",
+            "expression": "VAR Games = TOPN(10, ADDCOLUMNS(ALLSELECTED(Dim_Game[Name]), \"@Sales\", [Global Sales]), [@Sales], DESC, Dim_Game[Name], ASC) RETURN CALCULATE([Global Sales], KEEPFILTERS(Games))",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Publisher Top Game Share",
+            "expression": "DIVIDE(MAXX(VALUES(Dim_Game[Name]), [Global Sales]), [Global Sales])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Snapshot Sales",
+            "expression": "SUM(Console_Snapshots[Global_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Matched Snapshot Sales",
+            "expression": "CALCULATE([Snapshot Sales], Console_Snapshots[Snapshot_Status] = \"Matched to 2016 source\")",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Matched 2016 Sales",
+            "expression": "SUM(Console_Snapshots[Global_Sales_2016])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Segment Releases",
+            "expression": "SUM(Segments[Releases])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Actual Cohort Sales",
+            "expression": "SUM(Cohort_Backtest[Actual])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Naive Backtest",
+            "expression": "SUM(Cohort_Backtest[Naive])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Trend Backtest",
+            "expression": "SUM(Cohort_Backtest[Rolling_Trend])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Release Cohort Forecast",
+            "expression": "SUM(Cohort_Forecast[Estimated_Cohort_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Confusion Releases",
+            "expression": "SUM(Confusion_Matrix[Releases])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Game Rank",
+            "expression": "IF(ISINSCOPE(Dim_Game[Name]) && NOT ISBLANK([Global Sales]), RANKX(ALLSELECTED(Dim_Game[Name]), ROUND([Global Sales], 6), , DESC, DENSE))",
+            "formatString": "0"
+          },
+          {
+            "name": "Game Share",
+            "expression": "DIVIDE([Global Sales], CALCULATE([Global Sales], ALLSELECTED(Dim_Game[Name])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Leading Game",
+            "expression": "CONCATENATEX(TOPN(1, FILTER(VALUES(Dim_Game[Name]), NOT ISBLANK([Global Sales])), [Global Sales], DESC, Dim_Game[Name], ASC), Dim_Game[Name])"
+          },
+          {
+            "name": "Publisher Rank",
+            "expression": "IF(ISINSCOPE(Dim_Publisher[Publisher]) && NOT ISBLANK([Global Sales]), RANKX(ALLSELECTED(Dim_Publisher[Publisher]), ROUND([Global Sales], 6), , DESC, DENSE))",
+            "formatString": "0"
+          },
+          {
+            "name": "Publisher Share",
+            "expression": "DIVIDE([Global Sales], CALCULATE([Global Sales], ALLSELECTED(Dim_Publisher[Publisher])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Leading Publisher",
+            "expression": "CONCATENATEX(TOPN(1, FILTER(VALUES(Dim_Publisher[Publisher]), NOT ISBLANK([Global Sales])), [Global Sales], DESC, Dim_Publisher[Publisher], ASC), Dim_Publisher[Publisher])"
+          },
+          {
+            "name": "Genre Rank",
+            "expression": "IF(ISINSCOPE(Dim_Genre[Genre]) && NOT ISBLANK([Global Sales]), RANKX(ALLSELECTED(Dim_Genre[Genre]), ROUND([Global Sales], 6), , DESC, DENSE))",
+            "formatString": "0"
+          },
+          {
+            "name": "Genre Share",
+            "expression": "DIVIDE([Global Sales], CALCULATE([Global Sales], ALLSELECTED(Dim_Genre[Genre])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Leading Genre",
+            "expression": "CONCATENATEX(TOPN(1, FILTER(VALUES(Dim_Genre[Genre]), NOT ISBLANK([Global Sales])), [Global Sales], DESC, Dim_Genre[Genre], ASC), Dim_Genre[Genre])"
+          },
+          {
+            "name": "Platform Rank",
+            "expression": "IF(ISINSCOPE(Dim_Platform[Platform]) && NOT ISBLANK([Global Sales]), RANKX(ALLSELECTED(Dim_Platform[Platform]), ROUND([Global Sales], 6), , DESC, DENSE))",
+            "formatString": "0"
+          },
+          {
+            "name": "Platform Share",
+            "expression": "DIVIDE([Global Sales], CALCULATE([Global Sales], ALLSELECTED(Dim_Platform[Platform])))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Leading Platform",
+            "expression": "CONCATENATEX(TOPN(1, FILTER(VALUES(Dim_Platform[Platform]), NOT ISBLANK([Global Sales])), [Global Sales], DESC, Dim_Platform[Platform], ASC), Dim_Platform[Platform])"
+          },
+          {
+            "name": "Leading Region",
+            "expression": "CONCATENATEX(TOPN(1, VALUES(Dim_Region[Region]), [Regional Sales], DESC, Dim_Region[Region], ASC), Dim_Region[Region])"
+          },
+          {
+            "name": "North America Sales",
+            "expression": "SUM(Fact_Game_Sales[NA_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Europe Sales",
+            "expression": "SUM(Fact_Game_Sales[EU_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Japan Sales",
+            "expression": "SUM(Fact_Game_Sales[JP_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Other Sales",
+            "expression": "SUM(Fact_Game_Sales[Other_Sales])",
+            "formatString": "0.00\" M\""
+          },
+          {
+            "name": "Critic Sales Correlation",
+            "expression": "VAR T = FILTER(Fact_Game_Sales, NOT ISBLANK(Fact_Game_Sales[Critic_Score])) VAR X = AVERAGEX(T, Fact_Game_Sales[Critic_Score]) VAR Y = AVERAGEX(T, Fact_Game_Sales[Global_Sales]) RETURN DIVIDE(SUMX(T, (Fact_Game_Sales[Critic_Score] - X) * (Fact_Game_Sales[Global_Sales] - Y)), SQRT(SUMX(T, POWER(Fact_Game_Sales[Critic_Score] - X, 2)) * SUMX(T, POWER(Fact_Game_Sales[Global_Sales] - Y, 2))))",
+            "formatString": "0.000"
+          },
+          {
+            "name": "User Sales Correlation",
+            "expression": "VAR T = FILTER(Fact_Game_Sales, NOT ISBLANK(Fact_Game_Sales[User_Score])) VAR X = AVERAGEX(T, Fact_Game_Sales[User_Score]) VAR Y = AVERAGEX(T, Fact_Game_Sales[Global_Sales]) RETURN DIVIDE(SUMX(T, (Fact_Game_Sales[User_Score] - X) * (Fact_Game_Sales[Global_Sales] - Y)), SQRT(SUMX(T, POWER(Fact_Game_Sales[User_Score] - X, 2)) * SUMX(T, POWER(Fact_Game_Sales[Global_Sales] - Y, 2))))",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Unit Volume",
+            "expression": "SELECTEDVALUE(Unit_Volume[Value], 500000)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unit Price",
+            "expression": "SELECTEDVALUE(Unit_Price[Value], 60)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Development Budget",
+            "expression": "SELECTEDVALUE(Development_Budget[Value], 10000000)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Marketing Budget",
+            "expression": "SELECTEDVALUE(Marketing_Budget[Value], 5000000)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Distribution Fee",
+            "expression": "SELECTEDVALUE(Distribution_Fee[Value], 30)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Estimated Gross",
+            "expression": "[Unit Volume] * [Unit Price]",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Estimated Net",
+            "expression": "[Estimated Gross] * (1 - DIVIDE([Distribution Fee], 100))",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Estimated Profit",
+            "expression": "[Estimated Net] - [Development Budget] - [Marketing Budget]",
+            "formatString": "$#,0;($#,0)"
+          },
+          {
+            "name": "Break-even Units",
+            "expression": "ROUNDUP(DIVIDE([Development Budget] + [Marketing Budget], [Unit Price] * (1 - DIVIDE([Distribution Fee], 100))), 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "ROI",
+            "expression": "DIVIDE([Estimated Profit], [Development Budget] + [Marketing Budget])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Worst Case Profit",
+            "expression": "[Estimated Net] * 0.75 - [Development Budget] - [Marketing Budget]",
+            "formatString": "$#,0;($#,0)"
+          },
+          {
+            "name": "Best Case Profit",
+            "expression": "[Estimated Net] * 1.25 - [Development Budget] - [Marketing Budget]",
+            "formatString": "$#,0;($#,0)"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Region",
+        "columns": [
+          {
+            "name": "Region",
+            "sourceColumn": "Region",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Region_Key",
+            "sourceColumn": "Region_Key",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Region",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Region\", \"Region_Key\"}, {{\"North America\", \"NA_Sales\"}, {\"Europe\", \"EU_Sales\"}, {\"Japan\", \"JP_Sales\"}, {\"Other\", \"Other_Sales\"}}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Region\", type text}, {\"Region_Key\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Fact_Region_Sales",
+        "columns": [
+          {
+            "name": "Sales_ID",
+            "sourceColumn": "Sales_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Game_ID",
+            "sourceColumn": "Game_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Platform_ID",
+            "sourceColumn": "Platform_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Publisher_ID",
+            "sourceColumn": "Publisher_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Genre_ID",
+            "sourceColumn": "Genre_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Year_ID",
+            "sourceColumn": "Year_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Developer_ID",
+            "sourceColumn": "Developer_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Rating_ID",
+            "sourceColumn": "Rating_ID",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Region_Key",
+            "sourceColumn": "Region_Key",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Regional_Sales",
+            "sourceColumn": "Regional_Sales",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact_Region_Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.Unpivot(Table.SelectColumns(Fact_Game_Sales, {\"Sales_ID\", \"Game_ID\", \"Platform_ID\", \"Publisher_ID\", \"Genre_ID\", \"Year_ID\", \"Developer_ID\", \"Rating_ID\", \"NA_Sales\", \"EU_Sales\", \"JP_Sales\", \"Other_Sales\"}), {\"NA_Sales\", \"EU_Sales\", \"JP_Sales\", \"Other_Sales\"}, \"Region_Key\", \"Regional_Sales\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Sales_ID\", Int64.Type}, {\"Game_ID\", Int64.Type}, {\"Platform_ID\", Int64.Type}, {\"Publisher_ID\", Int64.Type}, {\"Genre_ID\", Int64.Type}, {\"Year_ID\", Int64.Type}, {\"Developer_ID\", Int64.Type}, {\"Rating_ID\", Int64.Type}, {\"Region_Key\", type text}, {\"Regional_Sales\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Unit_Volume",
+        "columns": [
+          {
+            "name": "Value",
+            "sourceColumn": "Value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Unit_Volume",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromColumns({List.Numbers(0, 401, 25000)}, {\"Value\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Value\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Unit_Price",
+        "columns": [
+          {
+            "name": "Value",
+            "sourceColumn": "Value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Unit_Price",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromColumns({List.Numbers(5, 20, 5)}, {\"Value\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Value\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Development_Budget",
+        "columns": [
+          {
+            "name": "Value",
+            "sourceColumn": "Value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Development_Budget",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromColumns({List.Numbers(0, 201, 500000)}, {\"Value\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Value\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Marketing_Budget",
+        "columns": [
+          {
+            "name": "Value",
+            "sourceColumn": "Value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Marketing_Budget",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromColumns({List.Numbers(0, 201, 250000)}, {\"Value\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Value\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Distribution_Fee",
+        "columns": [
+          {
+            "name": "Value",
+            "sourceColumn": "Value",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Distribution_Fee",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Table.FromColumns({List.Numbers(0, 19, 5)}, {\"Value\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Value\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Fact_Game_Sales_Game",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Game_ID",
+        "toTable": "Dim_Game",
+        "toColumn": "Game_ID"
+      },
+      {
+        "name": "Fact_Game_Sales_Platform",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Platform_ID",
+        "toTable": "Dim_Platform",
+        "toColumn": "Platform_ID"
+      },
+      {
+        "name": "Fact_Game_Sales_Publisher",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Publisher_ID",
+        "toTable": "Dim_Publisher",
+        "toColumn": "Publisher_ID"
+      },
+      {
+        "name": "Fact_Game_Sales_Genre",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Genre_ID",
+        "toTable": "Dim_Genre",
+        "toColumn": "Genre_ID"
+      },
+      {
+        "name": "Fact_Game_Sales_Year",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Year_ID",
+        "toTable": "Dim_Year",
+        "toColumn": "Year_ID"
+      },
+      {
+        "name": "Fact_Game_Sales_Developer",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Developer_ID",
+        "toTable": "Dim_Developer",
+        "toColumn": "Developer_ID"
+      },
+      {
+        "name": "Fact_Game_Sales_Rating",
+        "fromTable": "Fact_Game_Sales",
+        "fromColumn": "Rating_ID",
+        "toTable": "Dim_Rating",
+        "toColumn": "Rating_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Game",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Game_ID",
+        "toTable": "Dim_Game",
+        "toColumn": "Game_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Platform",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Platform_ID",
+        "toTable": "Dim_Platform",
+        "toColumn": "Platform_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Publisher",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Publisher_ID",
+        "toTable": "Dim_Publisher",
+        "toColumn": "Publisher_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Genre",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Genre_ID",
+        "toTable": "Dim_Genre",
+        "toColumn": "Genre_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Year",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Year_ID",
+        "toTable": "Dim_Year",
+        "toColumn": "Year_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Developer",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Developer_ID",
+        "toTable": "Dim_Developer",
+        "toColumn": "Developer_ID"
+      },
+      {
+        "name": "Fact_Region_Sales_Rating",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Rating_ID",
+        "toTable": "Dim_Rating",
+        "toColumn": "Rating_ID"
+      },
+      {
+        "name": "Regional_key",
+        "fromTable": "Fact_Region_Sales",
+        "fromColumn": "Region_Key",
+        "toTable": "Dim_Region",
+        "toColumn": "Region_Key"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ProjectRoot",
+        "kind": "m",
+        "expression": "\"C:/Users/nithe/OneDrive/Documents/ChatGPT/powerbi\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ProjectRoot\", \"Cohort_Backtest\", \"Cohort_Forecast\", \"Confusion_Matrix\", \"Feature_Importance\", \"Model_Evaluation\", \"Predictions\", \"Segments\", \"Console_Snapshots\", \"Dim_Developer\", \"Dim_Game\", \"Dim_Genre\", \"Dim_Platform\", \"Dim_Publisher\", \"Dim_Rating\", \"Dim_Year\", \"Fact_Game_Sales\", \"Dim_Region\", \"Fact_Region_Sales\", \"Unit_Volume\", \"Unit_Price\", \"Development_Budget\", \"Marketing_Budget\", \"Distribution_Fee\"]"
+      }
+    ]
+  }
+}
